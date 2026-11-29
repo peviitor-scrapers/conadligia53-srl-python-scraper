@@ -2,7 +2,7 @@
 import json
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 
 CIF = "41360953"
 COMPANY = "CONADLIGIA53 S.R.L."
@@ -62,7 +62,7 @@ def build_job(anofm_job):
         'company': COMPANY,
         'cif': CIF,
         'location': [clean_location(anofm_job['address_locality_name'])],
-        'date': date.today().isoformat(),
+        'date': datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         'status':'scraped',
     }
     

@@ -1,5 +1,6 @@
 """Offline tests for the CONADLIGIA53 scraper (no network access)."""
 
+import re
 import sys
 import unittest
 from datetime import date
@@ -63,6 +64,7 @@ class TestBuildJob(unittest.TestCase):
         self.assertEqual(job["location"], ["Târgu Jiu"])
         self.assertEqual(job["workmode"], "on-site")
         self.assertEqual(job["status"], "scraped")
+        self.assertRegex(job["date"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
     def test_unknown_workmode_is_left_out(self):
         job = scraper.build_job(dict(SAMPLE_JOB, work_regime_id=99))
